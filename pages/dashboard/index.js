@@ -8,7 +8,7 @@ import {
 import { useAuth } from "../../hooks/useAuth";
 import Link from "next/link";
 import { useState } from "react";
-import StarRating from "../../components/ui/StarRating";
+// import StarRating from "../../components/ui/StarRating";
 
 const WEEKLY_CAP = 5;
 
@@ -82,10 +82,19 @@ function ConfirmCard({ session, currentUserId, onDone }) {
     refetchQueries: ["GetPendingConfirmations", "GetMe"],
   });
 
-  const hoursLeft = Math.max(
-    0,
-    Math.round((new Date(session.confirmationDeadline) - new Date()) / 3600000)
-  );
+  // const hoursLeft = Math.max(
+  //   0,
+  //   Math.round((new Date(session.confirmationDeadline) - new Date()) / 3600000)
+  // );
+
+  const hoursLeft = session.confirmationDeadline
+    ? Math.max(
+        0,
+        Math.round(
+          (new Date(session.confirmationDeadline) - new Date()) / 3600000
+        )
+      )
+    : 48;
 
   if (myConfirmed) {
     return (
@@ -147,7 +156,19 @@ function ConfirmCard({ session, currentUserId, onDone }) {
         <p className="text-xs font-bold text-[#374151] mb-2">
           Rate this session
         </p>
-        <StarRating value={rating} onChange={setRating} />
+        <div className="flex gap-1">
+          {[1, 2, 3, 4, 5].map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setRating(s)}
+              className="text-2xl cursor-pointer"
+              style={{ color: s <= rating ? "#F59E0B" : "#E5E7EB" }}
+            >
+              ★
+            </button>
+          ))}
+        </div>{" "}
       </div>
       {!isTeacher && (
         <div>

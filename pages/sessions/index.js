@@ -69,7 +69,9 @@ function SessionCard({ session, currentUserId }) {
             Date
           </p>
           <p className="font-semibold text-[#1A1A2E]">
-            {format(new Date(session.scheduledAt), "MMM d, h:mm a")}
+            {session.scheduledAt && !isNaN(new Date(session.scheduledAt))
+              ? format(new Date(session.scheduledAt), "MMM d, h:mm a")
+              : "Date not set"}
           </p>
         </div>
         <div>

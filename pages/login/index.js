@@ -82,7 +82,7 @@ export default function Login() {
         </div>
         <div className="p-4 bg-[#3730A3] rounded-2xl">
           <p className="text-xs text-[#818CF8] mb-1">Currently available at</p>
-          <p className="text-sm font-bold text-white">Clark University · SPS</p>
+          <p className="text-sm font-bold text-white">Clark University</p>
         </div>
       </div>
 

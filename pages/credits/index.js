@@ -262,7 +262,11 @@ export default function Credits() {
                       <p className="text-xs text-[#9CA3AF]">
                         {tx.description || ""}
                         {" · "}
-                        {format(new Date(tx.createdAt), "MMM d, h:mm a")}
+                        {/* {format(new Date(tx.createdAt), "MMM d, h:mm a")} */}
+
+                        {tx.createdAt && !isNaN(new Date(tx.createdAt))
+                          ? format(new Date(tx.createdAt), "MMM d, h:mm a")
+                          : "—"}
                       </p>
                     </div>
                   </div>

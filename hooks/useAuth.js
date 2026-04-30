@@ -10,15 +10,22 @@ export function useAuth(redirect = true) {
   useEffect(() => {
     const t = localStorage.getItem("ss_token");
     const u = localStorage.getItem("ss_user");
+
     if (t) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setToken(t);
-      if (u) setUser(JSON.parse(u));
+      // ← safely parse — if it fails just ignore it
+      if (u && u !== "undefined" && u !== "null") {
+        try {
+          setUser(JSON.parse(u));
+        } catch {
+          localStorage.removeItem("ss_user");
+        }
+      }
     } else if (redirect) {
       router.replace("/login");
     }
     setLoading(false);
-  }, [redirect, router]);
+  }, []);
 
   function logout() {
     localStorage.removeItem("ss_token");
@@ -28,7 +35,10 @@ export function useAuth(redirect = true) {
 
   function saveAuth(token, user) {
     localStorage.setItem("ss_token", token);
-    localStorage.setItem("ss_user", JSON.stringify(user));
+    // ← only store if user is a real object
+    if (user) {
+      localStorage.setItem("ss_user", JSON.stringify(user));
+    }
     setToken(token);
     setUser(user);
   }

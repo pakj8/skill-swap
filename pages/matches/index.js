@@ -22,7 +22,8 @@ function BookModal({ teacher, skill, onClose, onBooked }) {
   const [success, setSuccess] = useState(null);
   const creditCost = Math.ceil(form.durationHours);
   // eslint-disable-next-line react-hooks/purity
-  const minDate = new Date(Date.now() + 3600000).toISOString().slice(0, 16);
+  // const minDate = new Date(Date.now() + 3600000).toISOString().slice(0, 16);
+  const minDate = new Date(Date.now() + 60000).toISOString().slice(0, 16);
   const [formError, setFormError] = useState("");
 
   async function submit(e) {
@@ -118,7 +119,7 @@ function BookModal({ teacher, skill, onClose, onBooked }) {
             <input
               type="datetime-local"
               className="input-light"
-              min={minDate}
+              // min={minDate}
               value={form.scheduledAt}
               onChange={(e) =>
                 setForm({ ...form, scheduledAt: e.target.value })
