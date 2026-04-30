@@ -51,6 +51,7 @@ function SessionCard({ session, currentUserId }) {
 
   const canAccept = isTeacher && session.status === "pending";
   const canCancel = ["pending", "confirmed"].includes(session.status);
+  console.log(other);
 
   return (
     <div className="card p-6">
@@ -58,7 +59,7 @@ function SessionCard({ session, currentUserId }) {
         <div>
           <p className="font-black text-[#1A1A2E]">{session.skill}</p>
           <p className="text-sm text-[#6B7280]">
-            {isTeacher ? "Teaching" : "Learning from"} {other.name}
+            {isTeacher ? "Teaching" : "Learning from"} {other?.name}
           </p>
         </div>
         <span className={status.style}>{status.label}</span>
