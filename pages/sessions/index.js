@@ -10,6 +10,7 @@ import {
 import { useAuth } from "../../hooks/useAuth";
 import { format } from "date-fns";
 import clsx from "clsx";
+import { formatDate } from "@/constant/constant";
 
 const STATUS_MAP = {
   pending: { label: "Awaiting teacher", style: "badge-amber" },
@@ -69,9 +70,10 @@ function SessionCard({ session, currentUserId }) {
             Date
           </p>
           <p className="font-semibold text-[#1A1A2E]">
-            {session.scheduledAt && !isNaN(new Date(session.scheduledAt))
-              ? format(new Date(session.scheduledAt), "MMM d, h:mm a")
-              : "Date not set"}
+            {/* {session.scheduledAt && !isNaN(new Date(session.scheduledAt))
+              ? format(new Date(session.scheduledAt), "MMMM d, yyyy")
+              : "Date not set"} */}
+            {formatDate(session.scheduledAt)}
           </p>
         </div>
         <div>

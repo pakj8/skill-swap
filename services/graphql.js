@@ -2,7 +2,9 @@ import { ApolloClient, InMemoryCache, createHttpLink } from "@apollo/client";
 import { setContext } from "@apollo/client/link/context";
 
 const httpLink = createHttpLink({
-  uri: process.env.NEXT_PUBLIC_GRAPHQL_URL || "http://localhost:4000/graphql",
+  uri:
+    process.env.NEXT_PUBLIC_GRAPHQL_URL ||
+    "https://skillswap-api-production-5c44.up.railway.app/graphql",
 });
 
 const authLink = setContext((_, { headers }) => {
@@ -21,5 +23,5 @@ const authLink = setContext((_, { headers }) => {
 
 export const apolloClient = new ApolloClient({
   link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
+  // cache: new InMemoryCache(),
 });
